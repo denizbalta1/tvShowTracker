@@ -1,0 +1,5 @@
+pandas
+beanie
+fastapi
+uvicorn
+azure.communication.email
