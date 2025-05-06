@@ -6,6 +6,8 @@ import {
   useLocation,
 } from "react-router-dom";
 import Home from "./pages/Home";
+import AddShow from "./pages/AddShow";
+
 
 
 function App() {
@@ -47,6 +49,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/AddShow" element={<AddShow />} />
+
       
     </Routes>
   );
