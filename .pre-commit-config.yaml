@@ -1,0 +1,36 @@
+# Install once with `pre-commit install`; hooks then run on every commit.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.10
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^api/
+      - id: ruff-format
+        files: ^api/
+
+  # Web hooks use the versions already installed in web/node_modules.
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: web/node_modules/.bin/prettier --write --ignore-unknown
+        language: system
+        files: ^web/
+        exclude: ^web/package-lock\.json$
+      - id: eslint
+        name: eslint
+        entry: bash -c 'cd web && npm run --silent lint'
+        language: system
+        files: ^web/src/.*\.(js|jsx)$
+        pass_filenames: false
