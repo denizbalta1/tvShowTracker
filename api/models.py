@@ -52,7 +52,7 @@ class User(Base):
     username = Column(String, nullable=False, unique=True)
     email = Column(String, nullable=False, unique=True)
     password_hash = Column(String, nullable=False)
-    created_at = Column(DateTime, nullable=False, server_default=func.now())
+    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class EpisodeWatch(Base):
@@ -61,7 +61,7 @@ class EpisodeWatch(Base):
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     episode_id = Column(Integer, ForeignKey("episodes.id"), nullable=False)
-    watched_at = Column(DateTime, nullable=False, server_default=func.now())
+    watched_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class Rating(Base):
@@ -75,4 +75,4 @@ class Rating(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     show_id = Column(Integer, ForeignKey("shows.id"), nullable=False)
     rating = Column(Integer, nullable=False)
-    rated_at = Column(DateTime, nullable=False, server_default=func.now())
+    rated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
