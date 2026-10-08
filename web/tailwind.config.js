@@ -10,7 +10,7 @@ module.exports = {
         dbpeach: "#E07A5F",
         dbmoon: "#639FAB",
         dbcream: "#F1E3D3",
-        dbforest: "#1B4D3E"
+        dbforest: "#1B4D3E",
       },
       spacing: {},
       fontFamily: {

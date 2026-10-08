@@ -8,8 +8,6 @@ import {
 import Home from "./pages/Home";
 import AddShow from "./pages/AddShow";
 
-
-
 function App() {
   const action = useNavigationType();
   const location = useLocation();
@@ -38,7 +36,7 @@ function App() {
 
     if (metaDescription) {
       const metaDescriptionTag = document.querySelector(
-        'head > meta[name="description"]'
+        'head > meta[name="description"]',
       );
       if (metaDescriptionTag) {
         metaDescriptionTag.content = metaDescription;
@@ -50,8 +48,6 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/AddShow" element={<AddShow />} />
-
-      
     </Routes>
   );
 }
