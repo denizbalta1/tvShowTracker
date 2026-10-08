@@ -1,13 +1,13 @@
 from sqlalchemy import (
+    CheckConstraint,
     Column,
-    Integer,
-    String,
-    Text,
     Date,
     DateTime,
     ForeignKey,
+    Integer,
+    String,
+    Text,
     UniqueConstraint,
-    CheckConstraint,
 )
 from sqlalchemy.sql import func
 
@@ -68,7 +68,8 @@ class Rating(Base):
     __tablename__ = "ratings"
     __table_args__ = (
         UniqueConstraint("user_id", "show_id"),
-        CheckConstraint("rating BETWEEN 1 AND 5", name="rating_range"),  # whole stars for now; half-stars come in later
+        # Whole stars for now; half-stars come in later.
+        CheckConstraint("rating BETWEEN 1 AND 5", name="rating_range"),
     )
 
     id = Column(Integer, primary_key=True)
