@@ -1,5 +1,6 @@
-pandas
-beanie
 fastapi
 uvicorn
-azure.communication.email
+psycopg[binary]
+python-dotenv
+sqlalchemy
+alembic

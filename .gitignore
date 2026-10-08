@@ -33,3 +33,12 @@ pids
 # OS-specific
 Thumbs.db
   
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables
+.env
