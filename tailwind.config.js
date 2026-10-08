@@ -6,12 +6,11 @@ module.exports = {
       colors: {
         black: "#000000",
         white: "#fff",
-        dbcherry:"#690b22",
-        dbpeach:"#E07A5F",
-        dbmoon:"#639FAB",
-        dbcream:"#F1E3D3",
-        dbforest:"#1B4D3E"
-      
+        dbcherry: "#690b22",
+        dbpeach: "#E07A5F",
+        dbmoon: "#639FAB",
+        dbcream: "#F1E3D3",
+        dbforest: "#1B4D3E"
       },
       spacing: {},
       fontFamily: {
@@ -34,11 +33,7 @@ module.exports = {
     preflight: true,
   },
   daisyui: {
-    themes: [
-      {
-
-      },
-    ],
+    themes: ["light", "dark"],
   },
   plugins: [require("daisyui")],
 };
