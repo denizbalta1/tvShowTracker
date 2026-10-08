@@ -6,8 +6,6 @@ const AddShow = () => {
       <Header></Header>
       <div className="bg-dbcherry h-[40%]"></div>
       <div className="bg-dbcherry h-[40%]"></div>
-
-     
     </div>
   );
 };

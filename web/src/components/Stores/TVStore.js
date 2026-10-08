@@ -10,7 +10,6 @@ const useTVShow = create((set) => ({
   setAllSeasonsSameEpisodeCount: (value) =>
     set({ allSeasonsSameEpisodeCount: value }),
   setEpisodeCount: (value) => set({ episodeCount: value }),
-  setSeasonEpisodeMatching: (value) =>
-    set({ seasonEpisodeMatching: value }),
+  setSeasonEpisodeMatching: (value) => set({ seasonEpisodeMatching: value }),
 }));
 export default useTVShow;
