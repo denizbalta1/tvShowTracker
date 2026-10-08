@@ -1,6 +1,4 @@
 import Header from "../components/Header";
-import Footer from "../pages/Footer";
-import React from "react";
 
 const Home = () => {
   return (

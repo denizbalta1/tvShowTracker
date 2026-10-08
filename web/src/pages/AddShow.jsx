@@ -1,7 +1,6 @@
 import Header from "../components/Header";
-import React from "react";
 
-const Home = () => {
+const AddShow = () => {
   return (
     <div className="bg-dbcream flex-1 flex-col items-start h-screen w-screen ">
       <Header></Header>
@@ -13,4 +12,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default AddShow;
