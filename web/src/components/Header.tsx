@@ -1,13 +1,20 @@
 import { NavLink } from "react-router-dom";
 
-const NAV_ITEMS = [
+type NavItem = {
+  to: string;
+  label: string;
+  // Only highlight this item on an exact match (needed for "/").
+  end?: boolean;
+};
+
+const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", end: true },
   { to: "/search", label: "Search" },
   { to: "/diary", label: "Diary" },
   { to: "/profile", label: "Me" },
 ];
 
-function navLinkClass({ isActive }) {
+function navLinkClass({ isActive }: { isActive: boolean }): string {
   const state = isActive
     ? "border-primary text-base-content"
     : "border-transparent text-muted hover:text-base-content";

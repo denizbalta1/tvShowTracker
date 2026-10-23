@@ -7,7 +7,10 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 
-createRoot(document.getElementById("root")).render(
+const container = document.getElementById("root");
+if (!container) throw new Error("Missing #root element in index.html");
+
+createRoot(container).render(
   <BrowserRouter>
     <App />
   </BrowserRouter>,

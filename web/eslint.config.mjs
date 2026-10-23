@@ -4,14 +4,16 @@ import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 
 export default [
   { ignores: ["build/", "node_modules/"] },
   js.configs.recommended,
+  ...tseslint.configs.recommended,
   react.configs.flat.recommended,
   react.configs.flat["jsx-runtime"],
   {
-    files: ["src/**/*.{js,jsx}"],
+    files: ["src/**/*.{ts,tsx}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
@@ -28,7 +30,7 @@ export default [
         "warn",
         { allowConstantExport: true },
       ],
-      // We'll get type checking from TypeScript instead of PropTypes.
+      // TypeScript checks props, so PropTypes are redundant.
       "react/prop-types": "off",
     },
   },
