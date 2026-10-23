@@ -1,39 +1,47 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        black: "#000000",
-        white: "#fff",
-        dbcherry: "#690b22",
-        dbpeach: "#E07A5F",
-        dbmoon: "#639FAB",
-        dbcream: "#F1E3D3",
-        dbforest: "#1B4D3E",
+        // Secondary text; base-content at reduced opacity fails contrast on small labels.
+        muted: "#5E6662",
       },
-      spacing: {},
       fontFamily: {
-        "caption-1": "Open Sans",
-      },
-      borderRadius: {
-        xl: "20px",
+        sans: ['"Figtree Variable"', "system-ui", "sans-serif"],
       },
     },
-    fontSize: {
-      ssm: "11.5px",
-      sm: "14px",
-      "5xl": "24px",
-      xl: "20px",
-      "21xl": "40px",
-      inherit: "inherit",
-    },
-  },
-  corePlugins: {
-    preflight: true,
-  },
-  daisyui: {
-    themes: ["light", "dark"],
   },
   plugins: [require("daisyui")],
+  daisyui: {
+    themes: [
+      {
+        app: {
+          "base-100": "#ECEEE9",
+          "base-200": "#F7F8F5",
+          "base-300": "#C9CEC6",
+          "base-content": "#1D2321",
+          neutral: "#1D2321",
+          "neutral-content": "#F7F8F5",
+          primary: "#2F6F6A",
+          "primary-content": "#F7F8F5",
+          secondary: "#3D5A80",
+          "secondary-content": "#F7F8F5",
+          accent: "#C98A3D",
+          "accent-content": "#1D2321",
+          info: "#3D5A80",
+          success: "#2F6F6A",
+          warning: "#C98A3D",
+          error: "#A3412F",
+          "--rounded-box": "0.375rem",
+          "--rounded-btn": "0.375rem",
+          "--rounded-badge": "0.25rem",
+          "--animation-btn": "0",
+          "--btn-focus-scale": "1",
+          "--border-btn": "1.5px",
+        },
+      },
+    ],
+    logs: false,
+  },
 };
