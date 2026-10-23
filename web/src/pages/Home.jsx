@@ -1,12 +1,7 @@
-import Header from "../components/Header";
-
-const Home = () => {
+export default function Home() {
   return (
-    <div className="bg-dbcream flex-1 flex-col items-start h-screen w-screen ">
-      <Header></Header>
-      <div className="bg-dbcherry h-[40%]"></div>
-    </div>
+    <section className="pt-2">
+      <h1 className="text-2xl font-semibold tracking-tight">Home</h1>
+    </section>
   );
-};
-
-export default Home;
+}

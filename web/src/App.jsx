@@ -1,54 +1,41 @@
 import { useEffect } from "react";
 import {
-  Routes,
   Route,
-  useNavigationType,
+  Routes,
   useLocation,
+  useNavigationType,
 } from "react-router-dom";
+
+import Header from "./components/Header";
+import Diary from "./pages/Diary";
 import Home from "./pages/Home";
-import AddShow from "./pages/AddShow";
+import Profile from "./pages/Profile";
+import Search from "./pages/Search";
 
-function App() {
+// Start each new page at the top, but keep the scroll position on back/forward.
+function useScrollToTopOnNavigate() {
   const action = useNavigationType();
-  const location = useLocation();
-  const pathname = location.pathname;
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    if (action !== "POP") {
-      window.scrollTo(0, 0);
-    }
+    if (action !== "POP") window.scrollTo(0, 0);
   }, [action, pathname]);
+}
 
-  useEffect(() => {
-    let title = "";
-    let metaDescription = "";
-
-    switch (pathname) {
-      case "/":
-        title = "";
-        metaDescription = "";
-        break;
-    }
-
-    if (title) {
-      document.title = title;
-    }
-
-    if (metaDescription) {
-      const metaDescriptionTag = document.querySelector(
-        'head > meta[name="description"]',
-      );
-      if (metaDescriptionTag) {
-        metaDescriptionTag.content = metaDescription;
-      }
-    }
-  }, [pathname]);
+export default function App() {
+  useScrollToTopOnNavigate();
 
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/AddShow" element={<AddShow />} />
-    </Routes>
+    <div className="min-h-screen">
+      <Header />
+      <main className="page-container pb-10">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="/diary" element={<Diary />} />
+          <Route path="/profile" element={<Profile />} />
+        </Routes>
+      </main>
+    </div>
   );
 }
-export default App;
