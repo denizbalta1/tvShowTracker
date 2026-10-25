@@ -6,6 +6,8 @@ module.exports = {
       colors: {
         // Secondary text; base-content at reduced opacity fails contrast on small labels.
         muted: "#5E6662",
+        // Lilac from the style guide's poster tints; gives the search bar its hue.
+        lilac: "#BDB4C2",
       },
       fontFamily: {
         sans: ['"Figtree Variable"', "system-ui", "sans-serif"],

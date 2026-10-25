@@ -6,6 +6,13 @@
   body {
     @apply font-sans antialiased;
   }
+
+  /* Hide the browser's built-in clear (x) button in search fields. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 @layer components {

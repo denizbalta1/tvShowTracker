@@ -1,5 +1,7 @@
 import { NavLink } from "react-router-dom";
 
+import HeaderSearch from "./HeaderSearch";
+
 type NavItem = {
   to: string;
   label: string;
@@ -9,7 +11,6 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", end: true },
-  { to: "/search", label: "Search" },
   { to: "/diary", label: "Diary" },
   { to: "/profile", label: "Me" },
 ];
@@ -23,7 +24,8 @@ function navLinkClass({ isActive }: { isActive: boolean }): string {
 
 export default function Header() {
   return (
-    <header className="page-container flex h-16 items-center justify-end">
+    <header className="page-container flex h-16 items-center justify-between gap-8">
+      <HeaderSearch />
       <nav aria-label="Main" className="flex gap-8">
         {NAV_ITEMS.map(({ to, label, end }) => (
           <NavLink key={to} to={to} end={end} className={navLinkClass}>
